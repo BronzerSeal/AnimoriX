@@ -225,6 +225,7 @@ export function PlaceholdersAndVanishInput({
       <input
         ref={inputRef}
         value={value}
+        data-testid="placeholders-and-vanish-input"
         type="text"
         onChange={(e) => {
           if (!animating) {
@@ -242,6 +243,7 @@ export function PlaceholdersAndVanishInput({
 
       <button
         disabled={!value}
+        data-testid="send-placeholders-and-vanish-input"
         type="submit"
         className="absolute right-1 top-1/2 z-50 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md bg-black text-white transition duration-200 disabled:bg-gray-100 dark:bg-zinc-900 dark:disabled:bg-zinc-800"
       >
