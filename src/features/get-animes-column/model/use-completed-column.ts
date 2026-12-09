@@ -12,7 +12,7 @@ export const useCompletedColumn = (enabled?: boolean) => {
 
     const timer = setTimeout(() => {
       setDelayedEnabled(true);
-    }, 2000); // ⏱ 2 секунды
+    }, 2000); // ⏱ 2 seconds
 
     return () => clearTimeout(timer);
   }, [enabled]);

@@ -1,9 +1,9 @@
-const util = require("util");
+import { TextDecoder, TextEncoder } from "util";
 
 if (!globalThis.TextEncoder) {
-  globalThis.TextEncoder = util.TextEncoder;
+  globalThis.TextEncoder = TextEncoder as typeof globalThis.TextEncoder;
 }
 
 if (!globalThis.TextDecoder) {
-  globalThis.TextDecoder = util.TextDecoder;
+  globalThis.TextDecoder = TextDecoder as typeof globalThis.TextDecoder;
 }
