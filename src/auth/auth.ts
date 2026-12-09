@@ -47,7 +47,11 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
             throw new Error("Неверный ввод данных");
           }
 
-          return { id: user.id, email: user.email };
+          return {
+            id: user.id,
+            email: user.email,
+            name: user.name,
+          };
         } catch (error) {
           if (error instanceof ZodError) {
             // Return `null` to indicate that the credentials are invalid
@@ -68,6 +72,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       if (user) {
         token.id = user.id;
         token.email = user.email;
+        token.name = user.name;
 
         const dbUser = await (prisma.user.findUnique as any)({
           where: { id: user.id },
@@ -84,6 +89,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       if (session.user && token) {
         session.user.id = token.id as string;
         session.user.email = token.email as string;
+        session.user.name = token.name;
         session.user.provider = token.provider as string;
       }
       return session;

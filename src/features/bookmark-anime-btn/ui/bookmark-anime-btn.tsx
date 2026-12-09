@@ -21,7 +21,6 @@ const BookmarkAnimeBtn = ({
     session?.user.id || "",
     !!session?.user.id,
   );
-  console.log(bookmarks);
   const isAlreadyAdded = bookmarks?.some(
     (bookmark) => bookmark.animeId === animeId,
   );

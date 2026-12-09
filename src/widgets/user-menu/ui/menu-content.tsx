@@ -4,16 +4,22 @@ import { signOut, useSession } from "next-auth/react";
 import { menuItems } from "../constants/menu-items";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import { UseUserInfoById } from "@/features/auth";
 
 const MenuContent = () => {
   const { data: session } = useSession();
   const t = useTranslations("user");
 
+  const { data: user } = UseUserInfoById(
+    session?.user?.id ?? "",
+    !!session?.user?.id,
+  );
+
   const displayName =
-    session?.user?.name?.trim() ||
+    user?.name?.trim() ||
     session?.user?.email?.split("@")[0] ||
     "No Data";
-  const secondaryText = session?.user?.email || displayName;
+  const secondaryText = user?.email || session?.user?.email || displayName;
 
   return (
     <div className="overflow-hidden rounded-[22px] border border-slate-200/80 bg-[#f8fafc] text-slate-950 shadow-[0_18px_50px_rgba(15,23,42,0.14)] dark:border-white/8 dark:bg-[#21262d] dark:text-white dark:shadow-[0_18px_50px_rgba(0,0,0,0.32)]">

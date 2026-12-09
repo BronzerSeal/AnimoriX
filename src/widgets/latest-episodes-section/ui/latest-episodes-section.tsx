@@ -13,7 +13,6 @@ const LatestEpisodesSection = () => {
   const ANIMES_PER_PAGE = 12;
   const [page, setPage] = useState(1);
   const { data, isLoading, isFetching } = useNowSeasons(page);
-  console.log(data);
 
   if (isLoading) {
     return <LatestEpisodesSkeleton />;
@@ -33,7 +32,7 @@ const LatestEpisodesSection = () => {
       <section className="flex justify-between items-center mb-3 ">
         <h1 className="font-bold">LATEST UPDATES</h1>
         <div className="flex items-center">
-          <p>filters</p>
+          {/* <p>filters</p> */}
           <div>
             <button
               className="m-1 font-bold text-2xl hover:text-gray-400 transition disabled:text-gray-400"

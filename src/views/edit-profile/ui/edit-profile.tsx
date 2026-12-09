@@ -7,17 +7,19 @@ import { useEffect, useState } from "react";
 import { UseUpdateUserInfo } from "../queries/queries";
 import { toast } from "sonner";
 import { useTranslations } from "next-intl";
+import { useRouter } from "next/navigation";
 
 const EditProfilePage = () => {
   const [isInitialized, setIsInitialized] = useState(false);
   const t = useTranslations("user");
+  const router = useRouter();
   const [formData, setFormData] = useState({
     username: "",
     email: "",
   });
   const [handleError, setHandleError] = useState("");
 
-  const { data: session } = useSession();
+  const { data: session, status } = useSession();
   const { mutate, error: updateError } = UseUpdateUserInfo(
     session?.user.id ?? "",
   );
@@ -25,6 +27,12 @@ const EditProfilePage = () => {
     session?.user.id || "",
     !!session?.user.id,
   );
+
+  useEffect(() => {
+    if (status === "unauthenticated") {
+      router.replace("/");
+    }
+  }, [router, status]);
 
   useEffect(() => {
     if (user && !isInitialized) {
@@ -61,6 +69,15 @@ const EditProfilePage = () => {
   };
 
   const error = handleError || updateError?.message;
+
+  if (status === "loading") {
+    return <p>Loading</p>;
+  }
+
+  if (status !== "authenticated") {
+    return null;
+  }
+
   return (
     <main className="w-full">
       <div className="absolute inset-0 dark:bg-[radial-gradient(circle_at_top_right,rgba(251,146,60,0.18),transparent_32%)] bg-[radial-gradient(circle_at_top_right,rgba(154,132,238,0.18),transparent_32%)] -z-50" />
