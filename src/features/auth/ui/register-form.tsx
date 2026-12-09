@@ -58,8 +58,6 @@ export const RegisterForm = ({ setView }: Props) => {
   return (
     <AuthFormShell
       title={t("register.title")}
-      statusTitle={t("register.status-title")}
-      statusDescription={t("register.status-description")}
       submitLabel={t("register.submit")}
       onSubmit={handleSubmit}
       footer={
@@ -83,6 +81,7 @@ export const RegisterForm = ({ setView }: Props) => {
         placeholder={t("register.fields.name")}
         autoComplete="Name"
         className="h-12 rounded-2xl border-slate-200 dark:border-slate-400 bg-white px-4 text-[15px] text-slate-900 dark:text-white placeholder:text-slate-400 focus-visible:border-[#39cc66]/70 focus-visible:ring-[#39cc66]/15"
+        required
       />
       <Input
         type="email"
@@ -92,10 +91,12 @@ export const RegisterForm = ({ setView }: Props) => {
         placeholder={t("register.fields.email")}
         autoComplete="email"
         className="h-12 rounded-2xl border-slate-200 dark:border-slate-400 bg-white px-4 text-[15px] text-slate-900 dark:text-white placeholder:text-slate-400 focus-visible:border-[#39cc66]/70 focus-visible:ring-[#39cc66]/15"
+        required
       />
       <Input
         type="password"
         name="password"
+        data-testid="password"
         value={formData.password}
         onChange={handleChange}
         placeholder={t("register.fields.password")}
@@ -105,6 +106,7 @@ export const RegisterForm = ({ setView }: Props) => {
       <Input
         type="password"
         name="confirmPassword"
+        data-testid="confirm-password"
         value={formData.confirmPassword}
         onChange={handleChange}
         placeholder={t("register.fields.confirm-password")}

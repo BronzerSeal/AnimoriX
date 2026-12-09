@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/react";
-import { LargeSearchInput } from "../ui/large-search-input";
+import { LargeSearchInput } from "./large-search-input";
 import userEvent from "@testing-library/user-event";
 import { useRouter } from "next/navigation";
 

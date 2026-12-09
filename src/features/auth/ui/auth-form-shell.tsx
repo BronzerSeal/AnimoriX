@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { Check, X } from "lucide-react";
+import { X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { Button } from "@/shared/ui/button";
@@ -7,8 +7,6 @@ import { DialogClose } from "@/shared/ui/dialog";
 
 type AuthFormShellProps = {
   title: string;
-  statusTitle: string;
-  statusDescription: string;
   submitLabel: string;
   children: ReactNode;
   footer: ReactNode;
@@ -18,8 +16,6 @@ type AuthFormShellProps = {
 
 export const AuthFormShell = ({
   title,
-  statusTitle,
-  statusDescription,
   submitLabel,
   children,
   footer,

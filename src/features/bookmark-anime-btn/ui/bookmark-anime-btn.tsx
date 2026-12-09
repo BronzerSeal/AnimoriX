@@ -21,7 +21,7 @@ const BookmarkAnimeBtn = ({
     session?.user.id || "",
     !!session?.user.id,
   );
-
+  console.log(bookmarks);
   const isAlreadyAdded = bookmarks?.some(
     (bookmark) => bookmark.animeId === animeId,
   );
@@ -34,7 +34,6 @@ const BookmarkAnimeBtn = ({
 
     mutate({ userId: session?.user.id || "", animeId, animeName });
   };
-
   return (
     <Button
       size="icon"
@@ -43,9 +42,13 @@ const BookmarkAnimeBtn = ({
       className={`h-${size} w-${size} rounded-xl border-white/20 dark:bg-white/5 text-black dark:text-white `}
     >
       {isAlreadyAdded ? (
-        <BookmarkCheck size={size} className="h-5 w-5" />
+        <BookmarkCheck
+          size={size}
+          className="h-5 w-5"
+          data-testid={"already-booked"}
+        />
       ) : (
-        <Bookmark size={size} className="h-5 w-5" />
+        <Bookmark size={size} className="h-5 w-5" data-testid={"not-booked"} />
       )}
     </Button>
   );
