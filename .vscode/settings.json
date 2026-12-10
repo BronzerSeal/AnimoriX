@@ -1,0 +1,4 @@
+{
+  "playwright.testDir": "tests",
+  "jest.rootPath": "./src"
+}

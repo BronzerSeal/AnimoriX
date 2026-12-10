@@ -1,0 +1,8 @@
+{
+  "recommendations": [
+    "ms-playwright.playwright"
+  ],
+  "unwantedRecommendations": [
+    "orta.vscode-jest"
+  ]
+}

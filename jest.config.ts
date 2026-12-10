@@ -29,6 +29,8 @@ const config: Config = {
     "^@pages/(.*)$": "<rootDir>/src/pages/$1",
   },
   testPathIgnorePatterns: ["/node_modules/"],
+  // Playwright specs use the *.spec.ts convention. Keep Jest focused on unit tests.
+  testMatch: ["**/*.test.[jt]s?(x)"],
 
   // All imported modules in your tests should be mocked automatically
   // automock: false,
