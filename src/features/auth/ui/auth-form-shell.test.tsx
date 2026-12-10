@@ -17,7 +17,7 @@ describe("AuthFormShell", () => {
         title="Login"
         submitLabel="Sign in"
         onSubmit={onSubmitMock}
-        footer={<p>Don't have an account?</p>}
+        footer={<p>{"Don't have an account?"}</p>}
       >
         <input placeholder="Email" />
         <input placeholder="Password" />
