@@ -22,6 +22,7 @@ const PlaceholderVanishSearchInput = () => {
           onChange={handleChange}
           onSubmit={handleSearch}
           className="max-w-xl"
+          data-testid="search-input"
         />
       </div>
       <div className="md:hidden">

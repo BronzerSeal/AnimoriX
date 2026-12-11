@@ -39,6 +39,7 @@ const BookmarkAnimeBtn = ({
       variant="outline"
       onClick={handleClick}
       className={`h-${size} w-${size} rounded-xl border-white/20 dark:bg-white/5 text-black dark:text-white `}
+      data-testid="bookmark-anime-btn"
     >
       {isAlreadyAdded ? (
         <BookmarkCheck

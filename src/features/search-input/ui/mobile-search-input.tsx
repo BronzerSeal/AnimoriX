@@ -29,6 +29,7 @@ const MobileSearchInput = () => {
           onChange={handleChange}
           onSubmit={handleSearch}
           className="max-w-xl"
+          data-testid="search-input"
         />
       </PopoverContent>
     </Popover>

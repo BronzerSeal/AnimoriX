@@ -30,6 +30,7 @@ export const SearchInput = () => {
           size={17}
           placeholder="Search..."
           className="text-black dark:text-white"
+          data-testid="search-input"
           onKeyDown={(e) => handleSearch(e)}
           onChange={(e) => handleChange(e)}
           value={value}
