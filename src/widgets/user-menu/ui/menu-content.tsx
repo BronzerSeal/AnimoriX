@@ -16,9 +16,7 @@ const MenuContent = () => {
   );
 
   const displayName =
-    user?.name?.trim() ||
-    session?.user?.email?.split("@")[0] ||
-    "No Data";
+    user?.name?.trim() || session?.user?.email?.split("@")[0] || "No Data";
   const secondaryText = user?.email || session?.user?.email || displayName;
 
   return (
@@ -40,6 +38,7 @@ const MenuContent = () => {
           className="mt-0.5 size-8 rounded-lg bg-slate-100 text-slate-500 hover:bg-slate-200 hover:text-slate-900 dark:bg-white/6 dark:text-[#8e96a0] dark:hover:bg-white/10 dark:hover:text-white"
           onClick={() => signOut()}
           aria-label="Sign out"
+          data-testid="sign out"
         >
           <LogOut className="size-4" strokeWidth={2.1} />
         </Button>
