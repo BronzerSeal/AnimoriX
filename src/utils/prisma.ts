@@ -24,9 +24,9 @@ const globalForPrisma = global as unknown as {
   prisma: PrismaClient;
 };
 
-const isProd = process.env.NODE_ENV === "production";
+const usesAccelerate = process.env.DATABASE_URL?.startsWith("prisma+");
 
-const prisma = isProd
+const prisma = usesAccelerate
   ? new PrismaClient({
       accelerateUrl: process.env.DATABASE_URL!, // prisma+postgres://
     }).$extends(withAccelerate())

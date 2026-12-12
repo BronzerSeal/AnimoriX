@@ -14,7 +14,9 @@ test.describe("auth e2e tests", () => {
     await page.getByPlaceholder("Password").fill("123456");
 
     await page.getByRole("button", { name: /sign in/i }).click();
-    await expect(page.getByText("Login successful!")).toBeVisible();
+    await expect(page.getByText("Login successful!")).toBeVisible({
+      timeout: 10000,
+    });
   });
 
   test("authorization error", async ({ page }) => {

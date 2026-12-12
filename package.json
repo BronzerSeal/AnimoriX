@@ -13,7 +13,9 @@
     "test": "npm run test:unit",
     "test:unit": "jest",
     "test:e2e": "playwright test",
-    "test:e2e:ui": "playwright test --ui"
+    "test:e2e:ui": "playwright test --ui",
+    "db:push": "prisma db push --accept-data-loss",
+    "db:seed": "node --experimental-specifier-resolution=node --loader ts-node/esm prisma/seed.ts"
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.11.2",
