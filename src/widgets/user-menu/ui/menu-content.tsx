@@ -4,16 +4,20 @@ import { signOut, useSession } from "next-auth/react";
 import { menuItems } from "../constants/menu-items";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import { UseUserInfoById } from "@/features/auth";
 
 const MenuContent = () => {
   const { data: session } = useSession();
   const t = useTranslations("user");
 
+  const { data: user } = UseUserInfoById(
+    session?.user?.id ?? "",
+    !!session?.user?.id,
+  );
+
   const displayName =
-    session?.user?.name?.trim() ||
-    session?.user?.email?.split("@")[0] ||
-    "No Data";
-  const secondaryText = session?.user?.email || displayName;
+    user?.name?.trim() || session?.user?.email?.split("@")[0] || "No Data";
+  const secondaryText = user?.email || session?.user?.email || displayName;
 
   return (
     <div className="overflow-hidden rounded-[22px] border border-slate-200/80 bg-[#f8fafc] text-slate-950 shadow-[0_18px_50px_rgba(15,23,42,0.14)] dark:border-white/8 dark:bg-[#21262d] dark:text-white dark:shadow-[0_18px_50px_rgba(0,0,0,0.32)]">
@@ -34,6 +38,7 @@ const MenuContent = () => {
           className="mt-0.5 size-8 rounded-lg bg-slate-100 text-slate-500 hover:bg-slate-200 hover:text-slate-900 dark:bg-white/6 dark:text-[#8e96a0] dark:hover:bg-white/10 dark:hover:text-white"
           onClick={() => signOut()}
           aria-label="Sign out"
+          data-testid="sign out"
         >
           <LogOut className="size-4" strokeWidth={2.1} />
         </Button>

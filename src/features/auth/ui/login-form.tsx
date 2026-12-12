@@ -55,8 +55,6 @@ export const LoginForm = ({ onSwitch, closeModal }: Props) => {
     <AuthFormShell
       onSubmit={handleSubmit}
       title={t("login.title")}
-      statusTitle={t("login.status-title")}
-      statusDescription={t("login.status-description")}
       submitLabel={t("login.submit")}
       footer={
         <>

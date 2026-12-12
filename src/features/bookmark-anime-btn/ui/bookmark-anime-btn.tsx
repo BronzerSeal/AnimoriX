@@ -18,10 +18,9 @@ const BookmarkAnimeBtn = ({
   const { mutate } = UseToggleBookmark();
 
   const { data: bookmarks } = useBookmarks(
-    session?.user.id!,
+    session?.user.id || "",
     !!session?.user.id,
   );
-
   const isAlreadyAdded = bookmarks?.some(
     (bookmark) => bookmark.animeId === animeId,
   );
@@ -32,20 +31,24 @@ const BookmarkAnimeBtn = ({
       return;
     }
 
-    mutate({ userId: session?.user.id!, animeId, animeName });
+    mutate({ userId: session?.user.id || "", animeId, animeName });
   };
-
   return (
     <Button
       size="icon"
       variant="outline"
       onClick={handleClick}
       className={`h-${size} w-${size} rounded-xl border-white/20 dark:bg-white/5 text-black dark:text-white `}
+      data-testid="bookmark-anime-btn"
     >
       {isAlreadyAdded ? (
-        <BookmarkCheck size={size} className="h-5 w-5" />
+        <BookmarkCheck
+          size={size}
+          className="h-5 w-5"
+          data-testid={"already-booked"}
+        />
       ) : (
-        <Bookmark size={size} className="h-5 w-5" />
+        <Bookmark size={size} className="h-5 w-5" data-testid={"not-booked"} />
       )}
     </Button>
   );

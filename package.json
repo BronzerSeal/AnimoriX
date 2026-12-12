@@ -9,7 +9,13 @@
     "start": "next start",
     "lint": "eslint",
     "postinstall": "prisma generate",
-    "generate:types": "openapi-typescript ./openapi/tenrai-api.json -o src/shared/types/tenrai.ts"
+    "generate:types": "openapi-typescript ./openapi/tenrai-api.json -o src/shared/types/tenrai.ts",
+    "test": "npm run test:unit",
+    "test:unit": "jest",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "db:push": "prisma db push --accept-data-loss",
+    "db:seed": "node --experimental-specifier-resolution=node --loader ts-node/esm prisma/seed.ts"
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.11.2",
@@ -18,8 +24,10 @@
     "@prisma/adapter-pg": "^7.7.0",
     "@prisma/client": "^7.7.0",
     "@prisma/extension-accelerate": "^3.0.1",
+    "@swc/helpers": "0.5.23",
     "@tanstack/react-query": "^5.90.21",
     "@tanstack/react-query-devtools": "^5.91.3",
+    "@testing-library/user-event": "^14.6.13",
     "axios": "^1.13.5",
     "bcryptjs": "^3.0.3",
     "class-variance-authority": "^0.7.1",
@@ -29,6 +37,7 @@
     "embla-carousel-react": "^8.6.0",
     "got-scraping": "^3.2.13",
     "hls.js": "^1.6.15",
+    "jest-mock-extended": "^4.0.2",
     "lucide-react": "^0.575.0",
     "motion": "^12.38.0",
     "next": "16.1.6",
@@ -47,16 +56,25 @@
     "zod": "^4.3.6"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/postcss": "^4",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/react": "^16.3.3",
+    "@types/jest": "^30.0.0",
     "@types/node": "^20.19.35",
     "@types/pg": "^8.20.0",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "babel-plugin-react-compiler": "^1.0.0",
     "eslint": "^9",
     "eslint-config-next": "16.1.6",
+    "jest": "^30.5.2",
+    "jest-environment-jsdom": "^30.5.2",
     "openapi-typescript": "^7.13.0",
     "prisma": "^7.7.0",
     "tailwindcss": "^4",
+    "ts-node": "^10.9.2",
     "typescript": "^5"
   }
 }

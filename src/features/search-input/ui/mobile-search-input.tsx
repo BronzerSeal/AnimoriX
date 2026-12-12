@@ -17,7 +17,7 @@ const MobileSearchInput = () => {
   };
   return (
     <Popover>
-      <PopoverTrigger asChild>
+      <PopoverTrigger asChild data-testid={"mobile-search-popover"}>
         <Search
           className="size-4 text-foreground md:hidden"
           strokeWidth={2.2}
@@ -29,6 +29,7 @@ const MobileSearchInput = () => {
           onChange={handleChange}
           onSubmit={handleSearch}
           className="max-w-xl"
+          data-testid="search-input"
         />
       </PopoverContent>
     </Popover>

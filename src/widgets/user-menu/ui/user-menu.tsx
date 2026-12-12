@@ -7,7 +7,7 @@ const UserMenu = () => {
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <div className="cursor-pointer">
+        <div className="cursor-pointer" data-testid="user-menu">
           <div className="sm:hidden">
             <Avatar size="sm">
               <AvatarImage src="#" />

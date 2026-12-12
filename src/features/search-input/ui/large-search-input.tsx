@@ -26,6 +26,7 @@ export const LargeSearchInput = () => {
   return (
     <InputGroup className="max-w-xl text-white">
       <InputGroupInput
+        data-testid="search-input"
         placeholder="Search..."
         onKeyDown={(e) => handleSearch(e)}
         onChange={(e) => handleChange(e)}

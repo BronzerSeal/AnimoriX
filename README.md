@@ -9,9 +9,9 @@ The project is already usable as an anime browsing and watch experience, while s
 - Discovery-focused landing and home experience with hero content, sidebars, curated columns, and latest episode sections
 - Search and browse flows through `/browser`, genre pages, type pages, and category-style listing routes
 - Watch page with episode playback, season navigation, synopsis, related anime, recommendations, comments, and sharing tools
-- Authentication with credentials plus Google provider support through NextAuth
+- Authentication with credentials plus Google provider support through NextAuth, including registration and profile editing
 - User profiles, profile editing, and bookmark persistence backed by Prisma and PostgreSQL
-- Theme switching and responsive layouts across desktop and mobile
+- English/Russian localization, theme switching, and responsive layouts across desktop and mobile
 - Internal API routes for stream resolution, media proxying, and app-specific user lookup
 - `watch2gether` route already exists in the app shell, but is currently a placeholder for future work
 
@@ -27,7 +27,7 @@ The project is already usable as an anime browsing and watch experience, while s
 | Data fetching      | TanStack Query, Axios        | Client-side queries, mutations, caching, and API access        |
 | Auth               | NextAuth v5 beta, bcryptjs   | Credentials auth, Google sign-in, and session handling         |
 | Database           | Prisma, PostgreSQL           | Users, sessions, accounts, reset tokens, and bookmarks         |
-| Anime metadata     | Jikan REST API               | Catalog, details, search, seasonal data, and recommendations   |
+| Anime metadata     | Tenrai API (Jikan-compatible) | Catalog, details, search, seasonal data, and recommendations  |
 | Enrichment         | AniList GraphQL              | Banner images and relation-based season traversal              |
 | Streaming          | Consumet, HLS.js             | Episode lookup, stream source resolution, and playback         |
 
@@ -99,9 +99,10 @@ The project is already usable as an anime browsing and watch experience, while s
 
 ## Data and Request Flow
 
-- Jikan is the primary source for anime catalog data, details, seasonal content, search results, and recommendations.
+- Tenrai is the default anime catalog source. Its v1 endpoints follow the Jikan v4 schema, so the generated TypeScript definitions live in `src/shared/types/tenrai.ts`.
+- Jikan-compatible responses are used for anime catalog data, details, seasonal content, search results, recommendations, and episode lists.
 - AniList is used to enrich parts of the viewing experience with banner imagery and relation-based season data.
-- Consumet is used for provider-specific episode lookup and stream source resolution.
+- Consumet is used for provider-specific episode lookup and stream source resolution. The stream resolver tries Hianime, AnimeKai, and AnimePahe in priority order.
 - Prisma and PostgreSQL power the app's user-facing persistence layer:
   - users
   - OAuth accounts
@@ -115,6 +116,7 @@ The project is already usable as an anime browsing and watch experience, while s
 | Route                     | Purpose                                                                  |
 | ------------------------- | ------------------------------------------------------------------------ |
 | `/api/anime/search`       | Resolve provider-specific anime and episode search results               |
+| `/api/anime/episodes`     | Fetch an anime's episode list from the configured catalog API             |
 | `/api/anime/stream`       | Resolve playable episode sources from supported providers                |
 | `/api/proxy`              | Proxy HLS playlists and related media requests for playback support      |
 | `/api/image-proxy`        | Proxy remote images with app-controlled response handling                |
@@ -133,10 +135,10 @@ npm install
 
 The repo already uses `.env` for Prisma-related configuration. For local development, make sure the variables below are present in your environment file.
 
-Minimal browsing setup:
+The app has development fallbacks for the public URLs below, but setting them explicitly is recommended:
 
 ```bash
-NEXT_PUBLIC_API_BASE_URL=https://api.jikan.moe/v4/
+NEXT_PUBLIC_API_BASE_URL=https://api.tenrai.org/v1
 NEXT_PUBLIC_SITE_URL=http://127.0.0.1:3000/
 ```
 
@@ -168,10 +170,10 @@ Visit `http://127.0.0.1:3000`.
 
 | Variable                   | Required                                              | Purpose                                                        |
 | -------------------------- | ----------------------------------------------------- | -------------------------------------------------------------- |
-| `NEXT_PUBLIC_API_BASE_URL` | Yes                                                   | Base URL for Jikan REST requests used by the client data layer |
-| `NEXT_PUBLIC_SITE_URL`     | Yes                                                   | Canonical/public site URL used by share-related UI             |
+| `NEXT_PUBLIC_API_BASE_URL` | Recommended                                           | Tenrai/Jikan-compatible catalog API; defaults to `https://api.tenrai.org/v1` |
+| `NEXT_PUBLIC_SITE_URL`     | Recommended                                           | Canonical/public site URL; defaults to `http://127.0.0.1:3000/` |
 | `DATABASE_URL`             | Required for auth, bookmarks, and profile persistence | PostgreSQL connection string used by Prisma                    |
-| `AUTH_SECRET`              | Required for auth                                     | Secret used by NextAuth session/token handling                 |
+| `NEXTAUTH_SECRET`          | Required for auth                                     | Secret used by NextAuth session/token handling                 |
 | `AUTH_GOOGLE_ID`           | Optional                                              | Google OAuth client ID for Google sign-in                      |
 | `AUTH_GOOGLE_SECRET`       | Optional                                              | Google OAuth client secret for Google sign-in                  |
 
@@ -190,26 +192,32 @@ Visit `http://127.0.0.1:3000`.
 | `npm run build`          | Builds the production bundle                                            |
 | `npm run start`          | Starts the production server after a build                              |
 | `npm run lint`           | Runs ESLint                                                             |
-| `npm run generate:types` | Regenerates Jikan API TypeScript types from the upstream OpenAPI schema |
+| `npm test`               | Runs Jest unit and component tests                                      |
+| `npm run test:unit`      | Runs Jest unit and component tests with coverage                        |
+| `npm run test:e2e`       | Runs Playwright end-to-end tests                                        |
+| `npm run test:e2e:ui`    | Opens the Playwright test runner UI                                     |
+| `npm run generate:types` | Regenerates Tenrai/Jikan-compatible TypeScript types from `openapi/tenrai-api.json` |
 | `postinstall`            | Runs `prisma generate` automatically after install                      |
 
 ## Current Limitations
 
 - Streaming depends on third-party providers exposed through Consumet, so source availability and playback stability can change without notice.
-- Public upstream services such as Jikan and AniList may rate-limit requests or be temporarily unavailable.
+- Anime data and stream playback depend on external services; rate limits, caching, provider changes, and temporary outages can affect the experience.
+- The Tenrai API is beta and currently provides a Jikan-compatible catalogue surface rather than Jikan's user-data endpoints.
 - `/watch2gether` is still a placeholder route and should be treated as planned work, not a completed feature.
-- Some app metadata is still using default values in the root layout, so repository branding is ahead of the shipped runtime metadata.
-- The repository currently does not include an automated test suite, so verification is mainly static checking plus manual runtime testing.
+- Unit/component tests use Jest and Testing Library; browser-level flows use Playwright specs in `tests/`.
 
 ## Notes for Contributors
 
 - This codebase follows a layered structure: routes compose views, views compose widgets, widgets consume features/entities/shared primitives.
+- CI runs linting and Jest tests on pushes. The Playwright workflow runs browser tests on pushes to `main`/`master` and on pull requests targeting those branches.
 - If you add or change routes, env requirements, or public-facing features, update this README so it remains the source of truth.
 - When documenting features, prefer the current shipped behavior over planned behavior.
 
 ## Credits
 
-- [Jikan](https://jikan.moe/) for public anime metadata
+- [Tenrai API](https://tenrai.org/) for the Jikan-compatible public anime catalogue
+- [Jikan](https://jikan.moe/) for the catalogue schema and API compatibility model
 - [AniList GraphQL API](https://anilist.gitbook.io/anilist-apiv2-docs/) for banner and relation enrichment
 - [Consumet](https://github.com/consumet/consumet.ts) for anime provider integrations
 - [Next.js](https://nextjs.org/)

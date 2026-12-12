@@ -244,10 +244,10 @@
     "login": {
       "title": "Sign into your account",
       "status-title": "Ready to sign in",
-      "status-description": "Use your email or username and password to continue.",
+      "status-description": "Use your email and password to continue.",
       "submit": "Sign In",
       "fields": {
-        "email-or-username": "Email or username",
+        "email-or-username": "Email",
         "password": "Password"
       },
       "footer": {

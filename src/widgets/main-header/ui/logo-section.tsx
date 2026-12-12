@@ -13,7 +13,7 @@ const LogoSection = () => {
         <div className="flex xl:hidden">
           <MultiDropdownBtn topics={navTopics} variant="navigation" />
         </div>
-        <Link href="/home">
+        <Link href="/home" data-testid="header-animorix">
           <h1 className="text-xl font-extrabold cursor-pointer">AnimoriX</h1>
         </Link>
       </NavigationMenuList>

@@ -13,7 +13,7 @@ const AuthModal = () => {
 
   return (
     <Dialog modal="trap-focus" open={open} onOpenChange={setOpen}>
-      <DialogTrigger>
+      <DialogTrigger data-testid="auth-modal-trigger">
         <UserAvatar />
       </DialogTrigger>
       <DialogContent
