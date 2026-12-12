@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 
 test.describe("auth e2e tests", () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto("http://localhost:3000/home");
+    await page.goto("/home");
     await page
       .getByTestId("auth-modal-trigger")
       .filter({ visible: true })

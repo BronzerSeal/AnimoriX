@@ -2,7 +2,7 @@ import { test, expect, type Page } from "@playwright/test";
 
 test.describe("anime search", () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto("http://localhost:3000/home");
+    await page.goto("/home");
   });
 
   const searchAnime = async (page: Page, query: string) => {
